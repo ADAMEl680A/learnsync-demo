@@ -1,0 +1,180 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 216 33% 97%;
+    --foreground: 214 54% 21%;
+    --card: 0 0% 100%;
+    --card-foreground: 214 54% 21%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 214 54% 21%;
+    --primary: 224 61% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 31% 93%;
+    --secondary-foreground: 214 40% 28%;
+    --muted: 216 28% 94%;
+    --muted-foreground: 215 14% 48%;
+    --accent: 177 68% 93%;
+    --accent-foreground: 180 57% 25%;
+    --destructive: 0 68% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 216 23% 87%;
+    --input: 216 23% 84%;
+    --ring: 224 61% 50%;
+    --radius: 0.55rem;
+    --surface-raised: 0 0% 100%;
+    --teal: 177 68% 37%;
+    --gold: 41 83% 62%;
+  }
+
+  .dark {
+    --background: 219 48% 9%;
+    --foreground: 216 43% 96%;
+    --card: 218 41% 14%;
+    --card-foreground: 216 43% 96%;
+    --popover: 218 41% 14%;
+    --popover-foreground: 216 43% 96%;
+    --primary: 224 100% 71%;
+    --primary-foreground: 220 42% 11%;
+    --secondary: 216 34% 19%;
+    --secondary-foreground: 216 32% 91%;
+    --muted: 217 34% 17%;
+    --muted-foreground: 216 17% 68%;
+    --accent: 178 45% 19%;
+    --accent-foreground: 174 57% 82%;
+    --destructive: 0 62% 43%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 216 30% 24%;
+    --input: 216 28% 28%;
+    --ring: 224 100% 71%;
+    --surface-raised: 220 39% 17%;
+    --teal: 174 55% 51%;
+    --gold: 42 80% 69%;
+  }
+
+  * { @apply border-border; }
+
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  html.dark { color-scheme: dark; }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    min-width: 320px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Manrope', sans-serif;
+    letter-spacing: -0.035em;
+  }
+
+  ::selection { background: hsl(var(--primary) / 0.18); }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .page-title {
+    @apply text-2xl font-extrabold tracking-tight sm:text-3xl;
+  }
+
+  .surface-panel {
+    @apply border bg-card;
+  }
+
+  .select-input {
+    @apply flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground outline-none transition-colors;
+  }
+
+  .textarea-input {
+    @apply w-full rounded-md border border-input bg-background px-3 py-2 text-sm leading-6 text-foreground outline-none transition-colors;
+  }
+
+  .select-input:focus-visible,
+  .textarea-input:focus-visible {
+    @apply ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  .select-input::placeholder,
+  .textarea-input::placeholder { color: hsl(var(--muted-foreground)); }
+
+  .markdown {
+    color: hsl(var(--foreground));
+    line-height: 1.8;
+    font-size: 0.96rem;
+    word-break: break-word;
+    max-width: 72ch;
+  }
+
+  .markdown > * + * { margin-top: 1rem; }
+  .markdown h1 { font-size: 1.8rem; font-weight: 800; line-height: 1.25; margin-top: 0.25rem; }
+  .markdown h2 { font-size: 1.35rem; font-weight: 750; line-height: 1.35; margin-top: 1.8rem; }
+  .markdown h3 { font-size: 1.1rem; font-weight: 700; margin-top: 1.3rem; }
+  .markdown p { color: hsl(var(--foreground) / 0.91); }
+  .markdown a { color: hsl(var(--primary)); text-decoration: underline; text-underline-offset: 3px; }
+  .markdown strong { font-weight: 700; }
+  .markdown ul { list-style: disc; padding-left: 1.4rem; }
+  .markdown ol { list-style: decimal; padding-left: 1.4rem; }
+  .markdown li + li { margin-top: 0.35rem; }
+  .markdown li::marker { color: hsl(var(--teal)); }
+  .markdown blockquote {
+    border-left: 3px solid hsl(var(--teal));
+    background: hsl(var(--accent));
+    padding: 0.8rem 1rem;
+    color: hsl(var(--muted-foreground));
+  }
+  .markdown code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85em;
+    background: hsl(var(--muted));
+    padding: 0.15rem 0.35rem;
+    border-radius: 0.25rem;
+  }
+  .markdown pre {
+    background: hsl(var(--secondary));
+    color: hsl(var(--foreground));
+    padding: 1rem 1.1rem;
+    overflow-x: auto;
+    font-size: 0.85rem;
+    line-height: 1.65;
+  }
+  .markdown pre code { background: transparent; padding: 0; color: inherit; font-size: inherit; }
+  .markdown table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+  .markdown th, .markdown td { border: 1px solid hsl(var(--border)); padding: 0.55rem 0.75rem; text-align: left; }
+  .markdown th { background: hsl(var(--muted)); font-weight: 650; }
+  .markdown hr { border-color: hsl(var(--border)); margin: 1.5rem 0; }
+
+  .thin-scroll { scrollbar-width: thin; scrollbar-color: hsl(var(--border)) transparent; }
+  .thin-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+  .thin-scroll::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 9999px; }
+
+  .page-enter { animation: page-enter 180ms ease-out both; }
+}
+
+@keyframes page-enter {
+  from { opacity: 0.72; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
