@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { io, Socket } from 'socket.io-client';
 import { useAuth } from './useAuth';
+import { createDemoSocket } from '../lib/demoSocket';
 
 interface SocketContextType {
   socket: Socket | null;
@@ -24,6 +25,19 @@ export function SocketProvider({ children }: { children: ReactNode }) {
     }
 
     // Same-origin connection (proxied by Vite in development)
+    const production = (import.meta as ImportMeta & { env?: { PROD?: boolean } }).env?.PROD;
+    if (production) {
+      const demoSocket = createDemoSocket() as unknown as Socket;
+      setSocket(demoSocket);
+      setIsConnected(true);
+      return () => {
+        demoSocket.removeAllListeners();
+        demoSocket.disconnect();
+        setSocket(null);
+        setIsConnected(false);
+      };
+    }
+
     const socketUrl = (import.meta as ImportMeta & { env?: Record<string, string> }).env?.VITE_API_URL
       || (import.meta as ImportMeta & { env?: Record<string, string> }).env?.VITE_SOCKET_URL
       || undefined;

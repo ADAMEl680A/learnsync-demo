@@ -58,7 +58,7 @@ export default function Login() {
             <Button type="submit" className="mt-2 w-full" disabled={loading}>{loading ? 'Signing in…' : 'Sign in'}</Button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-muted-foreground">New to LearnSync? <Link to="/register" className="font-semibold text-primary hover:underline">Create an account</Link></p>
+          <p className="mt-6 text-center text-sm text-muted-foreground">Choose a demo account below. Your changes stay in this browser.</p>
           <div className="mt-8 border-l-2 border-[hsl(var(--teal))] bg-accent/60 px-4 py-3 text-xs leading-5 text-muted-foreground">
             <p className="font-semibold text-foreground">Demo access</p>
             <p>Learner: learner@test.com · Mentor: mentor@test.com</p>

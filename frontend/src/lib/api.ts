@@ -1,8 +1,10 @@
 import axios from 'axios';
+import { demoAdapter } from './demoApi';
 
 const api = axios.create({
   baseURL: '/api',
   withCredentials: true,
+  adapter: (import.meta as ImportMeta & { env?: { PROD?: boolean } }).env?.PROD ? demoAdapter : undefined,
 });
 
 // Attach token to every request

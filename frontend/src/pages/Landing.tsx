@@ -19,7 +19,7 @@ export default function Landing() {
           </Link>
           <div className="flex items-center gap-2">
             <Link to="/login"><Button variant="ghost">Sign in</Button></Link>
-            <Link to="/register"><Button>Create account <ArrowRight className="ml-2 h-4 w-4" /></Button></Link>
+            <Link to="/login"><Button>Try the demo <ArrowRight className="ml-2 h-4 w-4" /></Button></Link>
           </div>
         </nav>
       </header>
@@ -35,7 +35,7 @@ export default function Landing() {
               A thoughtful place to work through courses, build a steady study practice, and learn with people who can help.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link to="/register"><Button size="lg">Start learning <ArrowRight className="ml-2 h-4 w-4" /></Button></Link>
+              <Link to="/login"><Button size="lg">Try the demo <ArrowRight className="ml-2 h-4 w-4" /></Button></Link>
               <Link to="/login"><Button size="lg" variant="outline">Explore your workspace</Button></Link>
             </div>
             <div className="mt-11 flex flex-wrap gap-x-7 gap-y-3 border-t pt-5 text-sm text-muted-foreground">
@@ -79,7 +79,7 @@ export default function Landing() {
             <h2 className="font-display text-2xl font-extrabold tracking-tight">Learning is better with a plan.</h2>
             <p className="mt-2 text-muted-foreground">Set your direction, then take the next useful step.</p>
           </div>
-          <Link to="/register"><Button variant="outline">Create your account <ArrowRight className="ml-2 h-4 w-4" /></Button></Link>
+          <Link to="/login"><Button variant="outline">Try the demo <ArrowRight className="ml-2 h-4 w-4" /></Button></Link>
         </section>
       </main>
       <footer className="border-t bg-card px-5 py-6 text-center text-xs text-muted-foreground sm:px-8">© 2026 LearnSync · Self-Directed Learning &amp; Synchronous Communication Platform</footer>
